@@ -1,0 +1,49 @@
+name: learning_game_app
+description: "Capstone learning-game app"
+publish_to: 'none' # private package
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
+  firebase_storage: ^13.3.0
+  audioplayers: ^6.1.0
+  flutter_native_splash: ^2.4.0
+  google_fonts: ^6.1.0
+  shared_preferences: ^2.2.0
+  flutter_tts: ^4.0.0
+  fl_chart: ^0.69.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_black.png
+    - assets/psu-logo.png
+    - assets/sounds/
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/logo_black.png"
+
+flutter_native_splash:
+  color: "#2196F3" # same as Colors.blue
+  image: assets/logo_black.png
+  android: true
+  ios: true

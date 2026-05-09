@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"cd /Users/rad0x19/Downloads/Learning_Game_app && dart format lib/quiz_page.dart lib/lessons_page.dart lib/settings_page.dart lib/services/sound_service.dart 2>&1 && flutter analyze lib/ 2>...",
+  "error": "Exit code 1\nFormatted 4 files (0 changed) in 0.02 seconds.\nResolving dependencies...\nDownloading packages...\n  async 2.13.0 (2.13.1 available)\n  cupertino_icons 1.0.8 (1.0.9 available)\n  flutter_launcher_icons 0.13.1 (0.14.4 available)\n  google_fonts 6.3.3 (8.0.2 available)\n  meta 1.17.0 (1.18.2 available)\n  test_api 0.7.10 (0.7.11 available)\n  vector_math 2.2.0 (2.3.0 available)\n  vm_service 15.0.2 (15.1.0 available)\nGot dependencies!\n8 packages have newer versions incompatible with dependency ...",
+  "timestamp": "2026-04-17T09:18:45.580Z",
+  "retry_count": 2
+}

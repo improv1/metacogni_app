@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuth() {
+      return request.auth != null;
+    }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isAdmin() {
+      return isAuth() && userRole() in ["admin", "super_admin"];
+    }
+    function isSuperAdmin() {
+      return isAuth() && userRole() == "super_admin";
+    }
+    function isOwner(uid) {
+      return isAuth() && request.auth.uid == uid;
+    }
+
+    match /subjects/{subjectId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /questions/{questionId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /missions/{missionId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /game_configs/{subjectId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /game_items/{itemId} {
+      allow read: if isAuth();
+      allow create: if isAuth();
+      allow update, delete: if isAdmin();
+    }
+
+    match /settings/{doc} {
+      allow read: if isAuth();
+      allow write: if isAdmin();
+    }
+
+    match /leaderboards/{doc} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+
+    match /users/{uid} {
+      allow read: if isAuth();
+      allow create: if isOwner(uid);
+      allow update: if isOwner(uid) || isSuperAdmin();
+      // Doc-only delete by super-admin (Auth account stays until removed
+      // via Firebase Console or a Cloud Function).
+      allow delete: if isSuperAdmin();
+
+      match /{subcollection}/{docId} {
+        // Owner can read/write own subcollections (progress, quizHistory,
+        // missionProgress, badges, dailyState).
+        allow read, write: if isOwner(uid);
+        // Super-admin can clean up subcollections during user deletion.
+        allow read, delete: if isSuperAdmin();
+      }
+    }
+
+    // Collection-group rule: admins can read all users' quizHistory entries
+    // for the Quiz Analytics dashboard. Owners are already covered by the
+    // per-user subcollection rule above.
+    match /{path=**}/quizHistory/{docId} {
+      allow read: if isAdmin();
+    }
+  }
+}

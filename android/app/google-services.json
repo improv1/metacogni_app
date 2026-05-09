@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "139223218860",
+    "project_id": "learning-game-app-efc57",
+    "storage_bucket": "learning-game-app-efc57.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:139223218860:android:f5cac0007f16f862b03d09",
+        "android_client_info": {
+          "package_name": "com.example.learning_game_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBA6Zk0tC1v0HqR-vubNlQJt5g2irMC0Qc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
